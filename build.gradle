@@ -85,13 +85,17 @@ generateGrammarSource {
 
 compileJava.dependsOn generateGrammarSource
 
+compileTestGroovy {
+    groovyOptions.configurationScript = file('gradle/compiler-config.groovy')
+}
+
 configurations {
     antlr2
 }
 
 ext {
     asmVersion = '9.6'
-    antlr4Version = '4.13.2.19'
+    antlr4Version = '4.13.2.20'
     groovyVersion = '4.0.16'
     junitVersion = '4.13.2'
 
